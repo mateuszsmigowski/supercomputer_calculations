@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build C++ OpenMP",
+      "type": "shell",
+      // Use clang++, the default macOS compiler that is compatible with Homebrew libraries.
+      "command": "clang++",
+      "args": [
+        "-std=c++17",
+        "-Xpreprocessor", "-fopenmp", // Correct way to enable OpenMP with clang++
+        "-g", // Generate debug symbols
+        "${workspaceFolder}/src/main.cpp",
+        "${workspaceFolder}/src/lbm.cpp",
+        "${workspaceFolder}/src/visualizer.cpp",
+        // Add Homebrew's include path for SFML
+        "-I/usr/local/include",
+        "-o",
+        "${workspaceFolder}/lbm_sim_openmp", // Output executable
+        // Add Homebrew's library path for SFML
+        "-L/usr/local/lib",
+        // Add SFML libraries for linking
+        "-lsfml-graphics",
+        "-lsfml-window",
+        "-lsfml-system"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

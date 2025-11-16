@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "configurations": [
+    {
+      "name": "Run/Debug OpenMP",
+      "type": "cppdbg",
+      "request": "launch",
+      // Path to the compiled program (from tasks.json)
+      "program": "${workspaceFolder}/lbm_sim_openmp",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${fileDirname}",
+      "environment": [
+        {
+          // Optional: Set how many threads OpenMP should use.
+          // It usually auto-detects the number of cores.
+          "name": "OMP_NUM_THREADS",
+          "value": "8" // Set to the number of cores of your CPU
+        }
+      ],
+      "externalConsole": false,
+      "MIMode": "lldb", // Default debugger on macOS
+      "preLaunchTask": "Build C++ OpenMP" // Run the build task before starting
+    }
+  ]
+}
